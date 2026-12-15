@@ -1,20 +1,7 @@
-start:
-    docker compose up -d
+vm:
+    tart run --no-graphics \
+        --dir=lab:{{invocation_directory()}} \
+        debian
 
-stop:
-    docker compose stop
-
-shell:
-    docker compose exec re bash
-
-status:
-    docker compose ps
-
-logs:
-    docker compose logs -f
-
-restart:
-    docker compose restart
-
-build:
-    docker compose build
+ssh:
+    ssh admin@$(tart ip debian)
